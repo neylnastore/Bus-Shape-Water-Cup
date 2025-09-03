@@ -1,1 +1,665 @@
-sddd
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Shape Water Cup - IMPORTAN.CO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/animejs/lib/anime.iife.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .product-gallery img {
+            transition: all 0.3s ease;
+        }
+        .product-gallery img:hover {
+            transform: scale(1.03);
+        }
+        .floating-notification {
+            animation: floatUp 3s ease-in-out;
+            animation-fill-mode: forwards;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100px); opacity: 0; }
+            20% { transform: translateY(0); opacity: 1; }
+            80% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100px); opacity: 0; }
+        }
+        .countdown-timer {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+        }
+        .price-badge {
+            background: linear-gradient(135deg, #ff4757, #ff6b81);
+        }
+        .testimonial-card {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .modal {
+            transition: all 0.3s ease;
+        }
+        .modal-overlay {
+            background-color: rgba(0,0,0,0.8);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="https://cdn.orderonline.id/uploads/images_1639191756892734128.jpg" alt="IMPORTAN.CO Logo" class="h-10 mr-3">
+                <h1 class="text-xl font-bold text-gray-800">IMPORTAN.CO</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="hidden md:flex items-center text-sm bg-yellow-50 px-3 py-1 rounded-full">
+                    <i data-feather="shield" class="w-4 h-4 mr-1 text-yellow-500"></i>
+                    <span>100% Original</span>
+                </div>
+                <div class="hidden md:flex items-center text-sm bg-blue-50 px-3 py-1 rounded-full">
+                    <i data-feather="truck" class="w-4 h-4 mr-1 text-blue-500"></i>
+                    <span>Gratis Ongkir</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-blue-50 to-purple-50 py-10 md:py-16">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-8 md:mb-0" data-aos="fade-right">
+                <img src="https://cdn.fastcdnshop.com/image/d0145059a9070ed946b408d2e3738613311a598b.gif" alt="Bus Shape Water Cup" class="w-full rounded-lg shadow-lg">
+            </div>
+            <div class="md:w-1/2 md:pl-10" data-aos="fade-left">
+                <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Bus Shape Water Cup</h1>
+                <p class="text-lg text-gray-600 mb-6">Gelas Minum Lucu Berbentuk Bus untuk Si Kecil! Bikin Anak Semangat Minum Air Putih Setiap Hari!</p>
+                
+                <div class="bg-white p-5 rounded-lg shadow-md mb-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-4 h-4 bg-green-500 rounded-full mr-2"></div>
+                        <span class="text-sm text-gray-600">Stok tersisa: <span class="font-bold" id="stock-counter">47</span> pcs</span>
+                    </div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-4 h-4 bg-blue-500 rounded-full mr-2"></div>
+                        <span class="text-sm text-gray-600">Dilihat oleh <span class="font-bold" id="view-counter">328</span> orang hari ini</span>
+                    </div>
+                    <div class="bg-yellow-100 p-3 rounded-lg mb-4">
+                        <div class="flex items-center">
+                            <i data-feather="clock" class="w-4 h-4 mr-2 text-yellow-600"></i>
+                            <span class="text-sm font-medium text-yellow-800">Promo berakhir dalam:</span>
+                        </div>
+                        <div class="countdown-timer mt-2 flex justify-center items-center space-x-2 text-white py-2 px-4 rounded-lg">
+                            <div class="text-center">
+                                <div class="text-xl font-bold" id="countdown-hours">05</div>
+                                <div class="text-xs">Jam</div>
+                            </div>
+                            <div>:</div>
+                            <div class="text-center">
+                                <div class="text-xl font-bold" id="countdown-minutes">23</div>
+                                <div class="text-xs">Menit</div>
+                            </div>
+                            <div>:</div>
+                            <div class="text-center">
+                                <div class="text-xl font-bold" id="countdown-seconds">47</div>
+                                <div class="text-xs">Detik</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="price-badge p-4 rounded-lg text-center">
+                        <div class="text-white text-sm mb-1">Harga Promo Hari Ini</div>
+                        <div class="flex justify-center items-baseline">
+                            <span class="text-3xl font-bold text-white">Rp171.500</span>
+                        </div>
+                        <div class="text-white text-sm mt-1 line-through">Rp257.250</div>
+                    </div>
+                </div>
+                
+                <button onclick="scrollToForm()" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-4 rounded-lg shadow-md transition duration-300 flex items-center justify-center">
+                    <i data-feather="shopping-cart" class="w-5 h-5 mr-2"></i>
+                    BELI SEKARANG - GRATIS ONGKIR
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Solution Section -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-center text-gray-800 mb-10" data-aos="fade-up">Masalah Orang Tua vs Solusi Kami</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-red-50 p-6 rounded-lg" data-aos="fade-right">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-red-100 p-2 rounded-full mr-4">
+                            <i data-feather="frown" class="w-6 h-6 text-red-500"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-red-600">Masalah Umum</h3>
+                    </div>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i data-feather="x" class="w-4 h-4 text-red-500 mr-2 mt-1"></i>
+                            <span>Anak malas minum air putih karena gelas biasa membosankan</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="x" class="w-4 h-4 text-red-500 mr-2 mt-1"></i>
+                            <span>Gelas mudah tumpah saat anak membawanya sendiri</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="x" class="w-4 h-4 text-red-500 mr-2 mt-1"></i>
+                            <span>Material gelas tidak aman untuk anak-anak</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="x" class="w-4 h-4 text-red-500 mr-2 mt-1"></i>
+                            <span>Sulit dibawa bepergian karena tidak praktis</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-green-50 p-6 rounded-lg" data-aos="fade-left">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-green-100 p-2 rounded-full mr-4">
+                            <i data-feather="smile" class="w-6 h-6 text-green-500"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-green-600">Solusi Bus Shape Cup</h3>
+                    </div>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i data-feather="check" class="w-4 h-4 text-green-500 mr-2 mt-1"></i>
+                            <span>Desain bus yang lucu membuat anak semangat minum air putih</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="check" class="w-4 h-4 text-green-500 mr-2 mt-1"></i>
+                            <span>Tutup rapat anti tumpah sehingga aman dibawa anak</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="check" class="w-4 h-4 text-green-500 mr-2 mt-1"></i>
+                            <span>Material Tritan Food Grade bebas BPA, aman untuk anak</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="check" class="w-4 h-4 text-green-500 mr-2 mt-1"></i>
+                            <span>Desain compact dengan pegangan mudah dibawa bepergian</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Gallery -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-center text-gray-800 mb-10" data-aos="fade-up">Lihat Keunikan Bus Shape Cup</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="product-gallery cursor-pointer" onclick="openModal('https://cdn.fastcdnshop.com/image/7d1d20f44e93d19d588c390fbc575451fe6c7f85.jpeg')" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://cdn.fastcdnshop.com/image/7d1d20f44e93d19d588c390fbc575451fe6c7f85.jpeg" alt="Bus Shape Cup 1" class="w-full h-full object-cover rounded-lg">
+                </div>
+                <div class="product-gallery cursor-pointer" onclick="openModal('https://cdn.fastcdnshop.com/image/e4049e0d59310bb043e15905f98ee625ea31c213.jpeg')" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://cdn.fastcdnshop.com/image/e4049e0d59310bb043e15905f98ee625ea31c213.jpeg" alt="Bus Shape Cup 2" class="w-full h-full object-cover rounded-lg">
+                </div>
+                <div class="product-gallery cursor-pointer" onclick="openModal('https://cdn.fastcdnshop.com/image/259afa315f7db9727ff638795c90f76e40bc89ba.png')" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://cdn.fastcdnshop.com/image/259afa315f7db9727ff638795c90f76e40bc89ba.png" alt="Bus Shape Cup 3" class="w-full h-full object-cover rounded-lg">
+                </div>
+                <div class="product-gallery cursor-pointer" onclick="openModal('https://cdn.fastcdnshop.com/image/8beed2dea37a2df703055790dd3bd843d48376e3.jpeg')" data-aos="fade-up" data-aos-delay="400">
+                    <img src="https://cdn.fastcdnshop.com/image/8beed2dea37a2df703055790dd3bd843d48376e3.jpeg" alt="Bus Shape Cup 4" class="w-full h-full object-cover rounded-lg">
+                </div>
+            </div>
+            
+            <div class="mt-10 grid md:grid-cols-2 gap-8">
+                <div data-aos="fade-right">
+                    <img src="https://cdn.fastcdnshop.com/image/d67bd897025ec69cf9e905b56f09ddc6f3d1515f.png" alt="Ukuran Produk" class="w-full rounded-lg shadow-md">
+                </div>
+                <div data-aos="fade-left">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Detail Produk</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i data-feather="check-circle" class="w-5 h-5 text-green-500 mr-2 mt-0.5"></i>
+                            <span><strong>Nama:</strong> Bus shape cup</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="check-circle" class="w-5 h-5 text-green-500 mr-2 mt-0.5"></i>
+                            <span><strong>Kapasitas:</strong> 500ML</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="check-circle" class="w-5 h-5 text-green-500 mr-2 mt-0.5"></i>
+                            <span><strong>Material:</strong> Tritan+ABS (Food Grade)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="check-circle" class="w-5 h-5 text-green-500 mr-2 mt-0.5"></i>
+                            <span><strong>Berat:</strong> Sekitar 423g</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="check-circle" class="w-5 h-5 text-green-500 mr-2 mt-0.5"></i>
+                            <span><strong>Ukuran:</strong> 17*8.5cm</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="check-circle" class="w-5 h-5 text-green-500 mr-2 mt-0.5"></i>
+                            <span><strong>Warna:</strong> Pink, Ungu, Kuning, Beige, Biru Muda</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-center text-gray-800 mb-10" data-aos="fade-up">Fitur Unggulan Bus Shape Cup</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-blue-50 p-6 rounded-lg" data-aos="fade-up" data-aos-delay="100">
+                    <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                        <i data-feather="shield" class="w-6 h-6 text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Material Food Grade</h3>
+                    <p class="text-gray-600">Terbuat dari material Tritan bebas BPA, aman untuk anak-anak dan bisa digunakan untuk air hangat maupun dingin.</p>
+                </div>
+                
+                <div class="bg-purple-50 p-6 rounded-lg" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-purple-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                        <i data-feather="droplet" class="w-6 h-6 text-purple-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Anti Tumpah</h3>
+                    <p class="text-gray-600">Desain tutup yang rapat dengan sistem double seal membuat minuman tidak mudah tumpah saat dibawa anak.</p>
+                </div>
+                
+                <div class="bg-yellow-50 p-6 rounded-lg" data-aos="fade-up" data-aos-delay="300">
+                    <div class="bg-yellow-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                        <i data-feather="heart" class="w-6 h-6 text-yellow-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Desain Menarik</h3>
+                    <p class="text-gray-600">Bentuk bus yang lucu dengan warna-warna cerah membuat anak semangat minum air putih lebih banyak.</p>
+                </div>
+                
+                <div class="bg-green-50 p-6 rounded-lg" data-aos="fade-up" data-aos-delay="400">
+                    <div class="bg-green-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                        <i data-feather="anchor" class="w-6 h-6 text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Pegangan Ergonomic</h3>
+                    <p class="text-gray-600">Pegangan yang nyaman memudahkan anak kecil memegang dan membawa gelas sendiri dengan aman.</p>
+                </div>
+                
+                <div class="bg-red-50 p-6 rounded-lg" data-aos="fade-up" data-aos-delay="500">
+                    <div class="bg-red-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                        <i data-feather="sun" class="w-6 h-6 text-red-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Tahan Lama</h3>
+                    <p class="text-gray-600">Material kuat tidak mudah pecah atau retak, tahan terhadap perubahan suhu dan bisa digunakan dalam waktu lama.</p>
+                </div>
+                
+                <div class="bg-pink-50 p-6 rounded-lg" data-aos="fade-up" data-aos-delay="600">
+                    <div class="bg-pink-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                        <i data-feather="gift" class="w-6 h-6 text-pink-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Hadiah Sempurna</h3>
+                    <p class="text-gray-600">Cocok sebagai hadiah ulang tahun atau hadiah untuk anak-anak karena kemasan yang menarik dan manfaatnya.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-center text-gray-800 mb-10" data-aos="fade-up">Apa Kata Mereka yang Sudah Membeli?</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="testimonial-card bg-white p-6 rounded-lg" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-blue-100 text-blue-600 font-bold w-10 h-10 rounded-full flex items-center justify-center mr-3">D</div>
+                        <div>
+                            <h4 class="font-semibold">Dian - Ibu Rumah Tangga</h4>
+                            <div class="flex text-yellow-400">
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Anak saya yang biasanya susah minum air putih sekarang malah minta diisi ulang terus gelasnya. Desainnya lucu banget dan materialnya juga aman."</p>
+                </div>
+                
+                <div class="testimonial-card bg-white p-6 rounded-lg" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-purple-100 text-purple-600 font-bold w-10 h-10 rounded-full flex items-center justify-center mr-3">R</div>
+                        <div>
+                            <h4 class="font-semibold">Rina - Guru TK</h4>
+                            <div class="flex text-yellow-400">
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Saya beli untuk murid-murid saya dan mereka suka sekali! Tidak ada yang tumpah saat dibawa berjalan dan mudah dibuka-tutup oleh anak-anak."</p>
+                </div>
+                
+                <div class="testimonial-card bg-white p-6 rounded-lg" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-green-100 text-green-600 font-bold w-10 h-10 rounded-full flex items-center justify-center mr-3">A</div>
+                        <div>
+                            <h4 class="font-semibold">Andi - Karyawan Swasta</h4>
+                            <div class="flex text-yellow-400">
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Kualitasnya bagus banget untuk harganya. Anak saya bawa ke sekolah tiap hari dan teman-temannya pada iri karena bentuknya unik."</p>
+                </div>
+                
+                <div class="testimonial-card bg-white p-6 rounded-lg" data-aos="fade-up" data-aos-delay="400">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-pink-100 text-pink-600 font-bold w-10 h-10 rounded-full flex items-center justify-center mr-3">S</div>
+                        <div>
+                            <h4 class="font-semibold">Sari - Dokter Anak</h4>
+                            <div class="flex text-yellow-400">
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Sebagai dokter anak, saya rekomendasikan produk ini. Material food grade dan desainnya yang ergonomis sangat cocok untuk anak-anak."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Form -->
+    <section class="py-12 bg-white" id="order-form">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl p-1 shadow-xl">
+                <div class="bg-white rounded-lg p-6 md:p-8">
+                    <div class="text-center mb-8">
+                        <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2">Pesan Sekarang Juga!</h2>
+                        <p class="text-gray-600">KHUSUS PEMBAYARAN TRANSFER HARI INI DAPAT GRATIS ONGKIR</p>
+                    </div>
+                    
+                    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <i data-feather="alert-triangle" class="w-5 h-5 text-yellow-600"></i>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-sm text-yellow-700">
+                                    <span class="font-bold">PERHATIAN:</span> Stok terbatas! Hanya tersisa <span id="stock-counter2" class="font-bold">47</span> pcs lagi untuk promo hari ini.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- OrderOnline Embed Form -->
+                    <!-- OrderOnline Embed Code - v8.0.4 -->
+                    <div class="ooef">
+                        <form class="orderonline-embed-form" data-username="vera" data-product-slug="bus-shape-water-cup" data-product-id="68b80cd12474a747a40cf9ae" id="oo-embed-form-bus-shape-water-cup-5785" data-origin="orderonline">
+                            <div class="ooef-loader">
+                                <style>
+                                    .ooef-loader{visibility: hidden;opacity: 0;position: absolute;left: 0;right: 0;top: 0;bottom: 0;display: flex;justify-content: center;align-items: center;flex-direction: column;animation: ooLoadingIn 10s ease;-webkit-animation: ooLoadingIn 10s ease;animation-fill-mode: forwards;overflow: hidden}
+                                    @keyframes ooLoadingIn{0%{visibility: hidden;opacity: 0}20%{visibility: visible;opacity: 0}100%{visibility: visible;opacity: 1}}
+                                    @-webkit-keyframes ooLoadingIn{0%{visibility: hidden;opacity: 0}20%{visibility: visible;opacity: 0}100%{visibility: visible;opacity: 1}}
+                                    .ooef-loader>div,.ooef-loader>div:after{border-radius: 50%;width: 2.5rem;height: 2.5rem}
+                                    .ooef-loader>div{font-size: 10px;position: relative;text-indent: -9999em;border: .25rem solid #f5f5f5;border-left: .25rem solid #55c4cf;-webkit-transform: translateZ(0);-ms-transform: translateZ(0);transform: translateZ(0);-webkit-animation: ooLoading 1.1s infinite linear;animation: ooLoading 1.1s infinite linear}
+                                    .ooef-loader.error>div{border-left: .25rem solid #ff4500;animation-duration: 5s}
+                                    @-webkit-keyframes ooLoading{0%{-webkit-transform: rotate(0);transform: rotate(0)}100%{-webkit-transform: rotate(360deg);transform: rotate(360deg)}}
+                                    @keyframes ooLoading{0%{-webkit-transform: rotate(0);transform: rotate(0)}100%{-webkit-transform: rotate(360deg);transform: rotate(360deg)}}
+                                </style>
+                                <div aria-live="polite" role="status">
+                                    <div>Loading...</div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="mt-6 bg-gray-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-gray-800 mb-2">Kenapa Belanja di IMPORTAN.CO?</h3>
+                        <ul class="text-sm text-gray-600 space-y-2">
+                            <li class="flex items-start">
+                                <i data-feather="check" class="w-4 h-4 text-green-500 mr-2 mt-0.5"></i>
+                                <span>Produk 100% Original dengan Garansi</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check" class="w-4 h-4 text-green-500 mr-2 mt-0.5"></i>
+                                <span>Packing Rapih dan Aman</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check" class="w-4 h-4 text-green-500 mr-2 mt-0.5"></i>
+                                <span>Gratis Ongkir Seluruh Indonesia*</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check" class="w-4 h-4 text-green-500 mr-2 mt-0.5"></i>
+                                <span>Pembayaran Aman via Transfer Bank</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Notification -->
+    <div id="floating-notification" class="fixed bottom-4 right-4 bg-white p-4 rounded-lg shadow-xl z-50 hidden floating-notification" style="max-width: 300px;">
+        <div class="flex items-start">
+            <div class="bg-blue-100 text-blue-600 font-bold w-8 h-8 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                <i data-feather="user" class="w-4 h-4"></i>
+            </div>
+            <div>
+                <p class="text-sm text-gray-700 mb-1"><span id="customer-name">Budi</span> dari <span id="customer-city">Jakarta</span> baru saja memesan Bus Shape Cup!</p>
+                <p class="text-xs text-gray-500">Beberapa menit yang lalu</p>
+            </div>
+            <button onclick="closeNotification()" class="ml-2 text-gray-400 hover:text-gray-600">
+                <i data-feather="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="image-modal" class="fixed inset-0 z-50 hidden modal">
+        <div class="modal-overlay absolute w-full h-full bg-black opacity-75"></div>
+        <div class="absolute top-0 left-0 right-0 bottom-0 flex items-center justify-center p-4">
+            <div class="relative max-w-4xl w-full">
+                <img id="modal-image" src="" alt="Product Image" class="w-full h-auto max-h-screen rounded-lg">
+                <button onclick="closeModal()" class="absolute -top-12 right-0 text-white hover:text-gray-300">
+                    <i data-feather="x" class="w-8 h-8"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center">
+                        <img src="https://cdn.orderonline.id/uploads/images_1639191756892734128.jpg" alt="IMPORTAN.CO Logo" class="h-8 mr-2">
+                        <h2 class="text-xl font-bold">IMPORTAN.CO</h2>
+                    </div>
+                    <p class="text-gray-400 mt-2 text-sm">Solusi kebutuhan keluarga modern dengan produk berkualitas.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i data-feather="facebook" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i data-feather="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i data-feather="twitter" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-sm text-gray-400 text-center">
+                <p>© 2023 IMPORTAN.CO. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize AOS animations
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+
+        // Initialize Feather Icons
+        feather.replace();
+
+        // Countdown Timer
+        function updateCountdown() {
+            const now = new Date();
+            const endOfDay = new Date();
+            endOfDay.setHours(23, 59, 59, 0);
+            
+            const diff = endOfDay - now;
+            
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('countdown-hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('countdown-minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('countdown-seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Random Viewers Counter
+        function updateViewers() {
+            const base = 320;
+            const random = Math.floor(Math.random() * 30);
+            const total = base + random;
+            document.getElementById('view-counter').textContent = total;
+            document.getElementById('stock-counter').textContent = Math.max(1, 50 - Math.floor(total/10));
+            document.getElementById('stock-counter2').textContent = Math.max(1, 50 - Math.floor(total/10));
+        }
+        
+        setInterval(updateViewers, 3000);
+        updateViewers();
+
+        // Show random notification
+        function showRandomNotification() {
+            const names = ['Budi', 'Siti', 'Agus', 'Dewi', 'Rudi', 'Lina', 'Fajar', 'Maya'];
+            const cities = ['Jakarta', 'Bandung', 'Surabaya', 'Medan', 'Semarang', 'Makassar', 'Bali', 'Yogyakarta'];
+            
+            const randomName = names[Math.floor(Math.random() * names.length)];
+            const randomCity = cities[Math.floor(Math.random() * cities.length)];
+            
+            document.getElementById('customer-name').textContent = randomName;
+            document.getElementById('customer-city').textContent = randomCity;
+            
+            const notification = document.getElementById('floating-notification');
+            notification.classList.remove('hidden');
+            notification.style.animation = 'none';
+            void notification.offsetWidth; // Trigger reflow
+            notification.style.animation = 'floatUp 3s ease-in-out';
+            
+            setTimeout(() => {
+                notification.classList.add('hidden');
+            }, 3000);
+        }
+        
+        setTimeout(showRandomNotification, 5000);
+        setInterval(showRandomNotification, 10000);
+
+        // Close notification
+        function closeNotification() {
+            document.getElementById('floating-notification').classList.add('hidden');
+        }
+
+        // Image modal functions
+        function openModal(imgSrc) {
+            document.getElementById('modal-image').src = imgSrc;
+            document.getElementById('image-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('image-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('image-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Scroll to form
+        function scrollToForm() {
+            document.getElementById('order-form').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // OrderOnline Embed Script
+        if (typeof xLogError != 'function') { 
+            var xLogError = function (error) { 
+                var req = new XMLHttpRequest(); 
+                var payload = JSON.stringify({ url: document.location.href, line: error.line, stack: error.stack }); 
+                var params = 'message=' + encodeURIComponent(error.name) + '&payload=' + encodeURIComponent(payload) + '&type=embed&level=error'; 
+                req.open('POST', 'https://api.orderonline.id/log', true); 
+                req.setRequestHeader('Content-type', 'application/x-www-form-urlencoded'); 
+                req.send(params); 
+            }; 
+        } 
+        try { 
+            if (typeof xEmbedScript != 'function') { 
+                var xEmbedScript = function () { 
+                    !function(w, d, e, v, id, t, s) { 
+                        if (d.getElementById(id)) return; 
+                        t = d.createElement(e);t.async = !0;t.src = v;t.id = id; 
+                        s = d.getElementsByTagName(e)[0]; 
+                        s.parentNode.insertBefore(t, s); 
+                    }(window, document, 'script', 'https://cdn.orderonline.id/js/embed-v2-slim.min.js?v=8.0.4', 'oo-embed-js'); 
+                }; 
+            } 
+            if (typeof xEmbedInit != 'function') { 
+                var xEmbedInit = function (w, n) { 
+                    if (w.ooe) return; 
+                    n = w.ooe = function() { 
+                        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) 
+                    }; 
+                    if (!w._ooe) w._ooe = n; 
+                    n.push = n;n.loaded = !0;n.version = '8.0.4';n.queue = []; 
+                }; 
+            } 
+            xEmbedInit(window); 
+            ooe('setup', 'redirect', 'https://vera.orderonline.id'); 
+            ooe('init', '5f1a7807a9bf807d6c63d963', '68b80cd12474a747a40cf9ae', '68b80cd12474a747a40cf9af', 'oo-embed-form-bus-shape-water-cup-5785', {"mode":"page","action":"Klik untuk pemesanan","title":"Form Pemesanan","triggerPixel":true,"triggerGtm":false}); 
+            if (!window.jQuery) { 
+                !function(w, d, e, v, id, t, s) { 
+                    if (d.getElementById(id)) return; 
+                    t = d.createElement(e);t.async = !0;t.src = v;t.id = id; 
+                    t.addEventListener('load', xEmbedScript); 
+                    s = d.getElementsByTagName(e)[0]; 
+                    s.parentNode.insertBefore(t, s); 
+                }(window, document, 'script', 'https://cdn.orderonline.id/js/vendor/jquery.min.js', 'oo-embed-jquery'); 
+            } else { 
+                xEmbedScript(); 
+            } 
+        } catch (e) { 
+            xLogError(e); 
+            throw e; 
+        }
+    </script>
+</body>
+</html>
